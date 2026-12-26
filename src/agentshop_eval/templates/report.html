@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentShop Eval report: {{store_name}}</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --paper: #fafaf9;
+      --card: #ffffff;
+      --fail: #9f1239;
+      --warn: #9a3412;
+      --pass: #166534;
+      --accent: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+    h1, h2, h3 { font-family: "Avenir Next", "Segoe UI", sans-serif; line-height: 1.2; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    .lede { color: var(--muted); margin-bottom: 28px; }
+    .score {
+      display: flex;
+      gap: 24px;
+      align-items: baseline;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .score strong { font-size: 3rem; font-family: "Avenir Next", "Segoe UI", sans-serif; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); margin-bottom: 32px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    th { font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.85rem; }
+    .finding {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      margin: 0 0 14px;
+    }
+    .finding.fail { border-left-color: var(--fail); }
+    .finding.warn { border-left-color: var(--warn); }
+    .meta { color: var(--muted); font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.85rem; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AgentShop Eval: {{store_name}}</h1>
+    <p class="lede">Scored comparison of the store's agent surface against merchant ground truth.</p>
+    <section class="score">
+      <strong>{{overall}}</strong>
+      <div>
+        <div>Overall score</div>
+        <div class="meta">{{fail_count}} failed checks · {{pass_count}} passed checks · mode {{mode}} · judge {{judge}}</div>
+      </div>
+    </section>
+    <p class="meta">Ground truth: {{ground_truth}}<br>
+    Surfaces: {{surfaces}}<br>
+    Started {{started}} · Finished {{finished}}</p>
+    <h2>Category scores</h2>
+    <table>
+      <thead>
+        <tr><th>Category</th><th>Score</th><th>Pass</th><th>Fail</th><th>Warn</th><th>Skip</th></tr>
+      </thead>
+      <tbody>
+        {{category_rows}}
+      </tbody>
+    </table>
+    <h2>Mismatches</h2>
+    {{findings}}
+    <h2>Notes</h2>
+    <ul>{{notes}}</ul>
+    <footer>
+      Independent tool, not affiliated with Shopify or OpenAI.
+      This report does not measure the ChatGPT, Gemini, or Copilot consumer apps.
+    </footer>
+  </main>
+</body>
+</html>

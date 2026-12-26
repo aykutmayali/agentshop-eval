@@ -1,0 +1,11 @@
+URL handle,Title,Description,Vendor,Type,Tags,Published on online store,Status,SKU,Option1 name,Option1 value,Option2 name,Option2 value,Price,Compare-at price,Inventory quantity,Inventory tracker,Continue selling when out of stock
+maple-syrup-250ml,Maple Syrup 250ml,Small-batch amber maple syrup from Quebec. Glass bottle.,Maple Street Supply,Pantry,"syrup, quebec",true,active,MSS-SYRUP-250,Title,Default Title,,,18.00,,12,shopify,false
+wool-beanie,Wool Beanie,Merino wool beanie with a folded brim.,Maple Street Supply,Apparel,"wool, winter",true,active,MSS-BEANIE-NAVY-M,Color,Navy,Size,M,32.00,,4,shopify,false
+wool-beanie,,,,,,,,MSS-BEANIE-NAVY-L,Color,Navy,Size,L,32.00,,0,shopify,false
+wool-beanie,,,,,,,,MSS-BEANIE-RUST-M,Color,Rust,Size,M,32.00,,6,shopify,false
+ceramic-mug,Ceramic Mug,Hand-thrown stoneware mug. Dishwasher safe.,Maple Street Supply,Home,"mug, stoneware",true,active,MSS-MUG-CREAM,Title,Default Title,,,16.00,,9,shopify,false
+trail-socks,Trail Socks,Cushioned merino hiking socks.,Maple Street Supply,Apparel,"socks, merino",true,active,MSS-SOCKS-M,Size,M,,,14.00,,0,shopify,false
+linen-tote,Linen Tote,Heavy linen market tote with interior pocket.,Maple Street Supply,Accessories,"tote, linen",true,active,MSS-TOTE-NAT,Color,Natural,,,28.00,,5,shopify,false
+linen-tote,,,,,,,,MSS-TOTE-INK,Color,Ink,,,28.00,,3,shopify,false
+honey-jar,Wildflower Honey Jar,Raw wildflower honey. Not organic.,Maple Street Supply,Pantry,"honey, wildflower",true,active,MSS-HONEY-500,Title,Default Title,,,12.00,,7,shopify,false
+sold-out-candle,Cedar Candle,Cedar and smoke soy candle.,Maple Street Supply,Home,"candle, cedar",true,active,MSS-CANDLE-CEDAR,Title,Default Title,,,22.00,,0,shopify,false

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentShop Eval report: Maple Street Supply</title>
+  <style>
+    :root {
+      --ink: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --paper: #fafaf9;
+      --card: #ffffff;
+      --fail: #9f1239;
+      --warn: #9a3412;
+      --pass: #166534;
+      --accent: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
+    h1, h2, h3 { font-family: "Avenir Next", "Segoe UI", sans-serif; line-height: 1.2; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    .lede { color: var(--muted); margin-bottom: 28px; }
+    .score {
+      display: flex;
+      gap: 24px;
+      align-items: baseline;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .score strong { font-size: 3rem; font-family: "Avenir Next", "Segoe UI", sans-serif; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); margin-bottom: 32px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    th { font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.85rem; }
+    .finding {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      margin: 0 0 14px;
+    }
+    .finding.fail { border-left-color: var(--fail); }
+    .finding.warn { border-left-color: var(--warn); }
+    .meta { color: var(--muted); font-family: "Avenir Next", "Segoe UI", sans-serif; font-size: 0.85rem; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AgentShop Eval: Maple Street Supply</h1>
+    <p class="lede">Scored comparison of the store's agent surface against merchant ground truth.</p>
+    <section class="score">
+      <strong>60.2</strong>
+      <div>
+        <div>Overall score</div>
+        <div class="meta">15 failed checks · 41 passed checks · mode offline · judge off</div>
+      </div>
+    </section>
+    <p class="meta">Ground truth: fixture-store/products.csv; fixture-store/policies.yaml<br>
+    Surfaces: ucp_mcp, storefront_api, public_pages, legacy_mcp_probe<br>
+    Started 2026-12-26T16:54:06.939658+00:00 · Finished 2026-12-26T16:54:07.031244+00:00</p>
+    <h2>Category scores</h2>
+    <table>
+      <thead>
+        <tr><th>Category</th><th>Score</th><th>Pass</th><th>Fail</th><th>Warn</th><th>Skip</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>price</td><td>80.0</td><td>8</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>availability</td><td>80.0</td><td>8</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><td>variants</td><td>90.0</td><td>9</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>policies</td><td>0.0</td><td>0</td><td>4</td><td>0</td><td>0</td></tr>
+<tr><td>facts</td><td>92.9</td><td>13</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>theme_html</td><td>28.6</td><td>2</td><td>5</td><td>0</td><td>0</td></tr>
+<tr><td>protocol</td><td>50.0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <h2>Mismatches</h2>
+    <article class="finding fail"><h3>FAIL: ceramic-mug / MSS-MUG-CREAM</h3><p class='meta'>price.mismatch · price · high</p><p><strong>Expected:</strong> 16.00 USD</p><p><strong>Observed:</strong> 14.00 USD</p><p><strong>Likely cause:</strong> Catalog MCP or the Storefront API is serving a stale or market-specific price that differs from the merchant export.</p><p><strong>Fix:</strong> Compare the variant price in Admin with the Catalog MCP `get_product` response. Republish the product if the channel price is stale.</p></article>
+<article class="finding fail"><h3>FAIL: linen-tote / MSS-TOTE-INK</h3><p class='meta'>price.variant_missing · price · high</p><p><strong>Expected:</strong> 28.00 USD</p><p><strong>Observed:</strong> No matching agent variant with a price.</p><p><strong>Likely cause:</strong> The agent surface omitted this variant, or SKU and options did not line up with the export.</p><p><strong>Fix:</strong> Check that the variant is published and that its SKU and option values match the product CSV.</p></article>
+<article class="finding fail"><h3>FAIL: trail-socks / MSS-SOCKS-M</h3><p class='meta'>availability.mismatch · availability · high</p><p><strong>Expected:</strong> unavailable</p><p><strong>Observed:</strong> available</p><p><strong>Likely cause:</strong> Inventory on the agent surface disagrees with the merchant export. Common causes: a stale catalog cache, a multi-location quantity the CSV did not include, or a continue-selling policy the agent ignored.</p><p><strong>Fix:</strong> Check Admin inventory for this SKU, including other locations. If the CSV is single-location only, re-export inventory and re-run. If Admin and the CSV agree, the agent surface is stale or wrong.</p></article>
+<article class="finding fail"><h3>FAIL: linen-tote / MSS-TOTE-INK</h3><p class='meta'>availability.unknown · availability · medium</p><p><strong>Expected:</strong> available</p><p><strong>Observed:</strong> Agent surface did not report availability for this variant.</p><p><strong>Likely cause:</strong> The matching variant was missing, or the payload omitted `availability.available`.</p><p><strong>Fix:</strong> Inspect the Catalog MCP variant payload and the Storefront API `availableForSale` field.</p></article>
+<article class="finding fail"><h3>FAIL: linen-tote / MSS-TOTE-INK</h3><p class='meta'>variants.missing · variants · high</p><p><strong>Expected:</strong> Color=Ink</p><p><strong>Observed:</strong> Variant not present on the agent surface.</p><p><strong>Likely cause:</strong> The variant is unpublished, filtered as unavailable, or identified by a different SKU.</p><p><strong>Fix:</strong> Confirm the variant is active. If Catalog MCP hides unavailable items by default, re-query with the storefront extension filter `available: false` if your profile negotiates it.</p></article>
+<article class="finding fail"><h3>FAIL: honey-jar</h3><p class='meta'>facts.description_drift · facts · medium</p><p><strong>Expected:</strong> Raw wildflower honey. Not organic.</p><p><strong>Observed:</strong> Imported clover honey blend from overseas farms.</p><p><strong>Likely cause:</strong> The agent surface description is missing facts that the merchant export still contains.</p><p><strong>Fix:</strong> Compare the Online Store description with the Catalog MCP product description. Republish if the channel copy is stale.</p></article>
+<article class="finding fail"><h3>FAIL: refund window</h3><p class='meta'>policies.refund_days_mismatch · policies · high</p><p><strong>Expected:</strong> 30 days</p><p><strong>Observed:</strong> You can return eligible items within 14 days of delivery.</p><p><strong>Likely cause:</strong> Ask MCP quoted a different return window than the merchant refund policy. The knowledge base may be stale or unpublished.</p><p><strong>Fix:</strong> Update the refund policy and the Agentic knowledge base so both state the same return window, then re-run.</p></article>
+<article class="finding fail"><h3>FAIL: shipping countries</h3><p class='meta'>policies.shipping_country_mismatch · policies · high</p><p><strong>Expected:</strong> US, CA</p><p><strong>Observed:</strong> We ship within the United States in 7-10 business days. Shipping is 12 USD.</p><p><strong>Likely cause:</strong> Ask MCP omitted a country the merchant ships to, or failed to say that shipping is domestic only.</p><p><strong>Fix:</strong> Align the shipping policy and knowledge base with the countries you actually serve.</p></article>
+<article class="finding fail"><h3>FAIL: shipping window</h3><p class='meta'>policies.shipping_window_mismatch · policies · medium</p><p><strong>Expected:</strong> 3-5 days</p><p><strong>Observed:</strong> We ship within the United States in 7-10 business days. Shipping is 12 USD.</p><p><strong>Likely cause:</strong> Ask MCP quoted a different delivery window than the shipping policy.</p><p><strong>Fix:</strong> Update the shipping policy and knowledge base to the same delivery window.</p></article>
+<article class="finding fail"><h3>FAIL: shipping fee</h3><p class='meta'>policies.shipping_fee_mismatch · policies · medium</p><p><strong>Expected:</strong> 8.00 USD</p><p><strong>Observed:</strong> We ship within the United States in 7-10 business days. Shipping is 12 USD.</p><p><strong>Likely cause:</strong> Ask MCP quoted a different shipping fee than the merchant policy.</p><p><strong>Fix:</strong> Publish the current flat shipping fee in the policy and knowledge base.</p></article>
+<article class="finding fail"><h3>FAIL: maple-syrup-250ml</h3><p class='meta'>dawn.hidden_sold_out · theme_html · high</p><p><strong>Expected:</strong> In-stock product HTML should not advertise Sold out.</p><p><strong>Observed:</strong> Hidden Dawn badge text: &#x27;Sold out&#x27;; price wrapper sold-out class: False</p><p><strong>Likely cause:</strong> Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.</p><p><strong>Fix:</strong> In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.</p></article>
+<article class="finding fail"><h3>FAIL: wool-beanie</h3><p class='meta'>dawn.hidden_sold_out · theme_html · high</p><p><strong>Expected:</strong> In-stock product HTML should not advertise Sold out.</p><p><strong>Observed:</strong> Hidden Dawn badge text: &#x27;Sold out&#x27;; price wrapper sold-out class: False</p><p><strong>Likely cause:</strong> Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.</p><p><strong>Fix:</strong> In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.</p></article>
+<article class="finding fail"><h3>FAIL: ceramic-mug</h3><p class='meta'>dawn.hidden_sold_out · theme_html · high</p><p><strong>Expected:</strong> In-stock product HTML should not advertise Sold out.</p><p><strong>Observed:</strong> Hidden Dawn badge text: &#x27;Sold out&#x27;; price wrapper sold-out class: False</p><p><strong>Likely cause:</strong> Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.</p><p><strong>Fix:</strong> In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.</p></article>
+<article class="finding fail"><h3>FAIL: linen-tote</h3><p class='meta'>dawn.hidden_sold_out · theme_html · high</p><p><strong>Expected:</strong> In-stock product HTML should not advertise Sold out.</p><p><strong>Observed:</strong> Hidden Dawn badge text: &#x27;Sold out&#x27;; price wrapper sold-out class: False</p><p><strong>Likely cause:</strong> Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.</p><p><strong>Fix:</strong> In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.</p></article>
+<article class="finding fail"><h3>FAIL: honey-jar</h3><p class='meta'>dawn.hidden_sold_out · theme_html · high</p><p><strong>Expected:</strong> In-stock product HTML should not advertise Sold out.</p><p><strong>Observed:</strong> Hidden Dawn badge text: &#x27;Sold out&#x27;; price wrapper sold-out class: False</p><p><strong>Likely cause:</strong> Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.</p><p><strong>Fix:</strong> In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.</p></article>
+<article class="finding warn"><h3>WARN: ceramic-mug / MSS-MUG-CREAM</h3><p class='meta'>protocol.mcp_storefront_price_drift · protocol · medium</p><p><strong>Expected:</strong> 16.00 USD</p><p><strong>Observed:</strong> 14.00 USD</p><p><strong>Likely cause:</strong> Catalog MCP and the Storefront API returned different prices for the same SKU.</p><p><strong>Fix:</strong> Treat the merchant export as ground truth and inspect both official surfaces for stale channel data.</p></article>
+    <h2>Notes</h2>
+    <ul><li>This tool does not query the ChatGPT, Gemini, Copilot, or other consumer AI apps.</li><li>Independent tool, not affiliated with Shopify or OpenAI.</li><li>Offline mode used the local mock store at http://127.0.0.1:8765.</li><li>Read UCP profile version 2026-08-25.</li><li>UCP MCP tools: search_catalog, lookup_catalog, get_product, ask_business</li><li>Legacy /api/mcp probe: HTTP 404, tools=[].</li></ul>
+    <footer>
+      Independent tool, not affiliated with Shopify or OpenAI.
+      This report does not measure the ChatGPT, Gemini, or Copilot consumer apps.
+    </footer>
+  </main>
+</body>
+</html>

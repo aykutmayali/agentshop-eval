@@ -1,0 +1,847 @@
+{
+  "tool_version": "0.1.0",
+  "store_name": "Maple Street Supply",
+  "mode": "offline",
+  "started_at": "2026-12-26T16:54:06.939658+00:00",
+  "finished_at": "2026-12-26T16:54:07.031244+00:00",
+  "ground_truth_source": "fixture-store/products.csv; fixture-store/policies.yaml",
+  "surfaces": [
+    "ucp_mcp",
+    "storefront_api",
+    "public_pages",
+    "legacy_mcp_probe"
+  ],
+  "judge_enabled": false,
+  "notes": [
+    "This tool does not query the ChatGPT, Gemini, Copilot, or other consumer AI apps.",
+    "Independent tool, not affiliated with Shopify or OpenAI.",
+    "Offline mode used the local mock store at http://127.0.0.1:8765.",
+    "Read UCP profile version 2026-08-25.",
+    "UCP MCP tools: search_catalog, lookup_catalog, get_product, ask_business",
+    "Legacy /api/mcp probe: HTTP 404, tools=[]."
+  ],
+  "scorecard": {
+    "overall": 60.2,
+    "finding_counts": {
+      "pass": 41,
+      "fail": 15,
+      "warn": 1,
+      "skip": 0,
+      "error": 0
+    },
+    "categories": [
+      {
+        "category": "price",
+        "passed": 8,
+        "failed": 2,
+        "warned": 0,
+        "skipped": 0,
+        "score": 80.0
+      },
+      {
+        "category": "availability",
+        "passed": 8,
+        "failed": 2,
+        "warned": 0,
+        "skipped": 0,
+        "score": 80.0
+      },
+      {
+        "category": "variants",
+        "passed": 9,
+        "failed": 1,
+        "warned": 0,
+        "skipped": 0,
+        "score": 90.0
+      },
+      {
+        "category": "policies",
+        "passed": 0,
+        "failed": 4,
+        "warned": 0,
+        "skipped": 0,
+        "score": 0.0
+      },
+      {
+        "category": "facts",
+        "passed": 13,
+        "failed": 1,
+        "warned": 0,
+        "skipped": 0,
+        "score": 92.9
+      },
+      {
+        "category": "theme_html",
+        "passed": 2,
+        "failed": 5,
+        "warned": 0,
+        "skipped": 0,
+        "score": 28.6
+      },
+      {
+        "category": "protocol",
+        "passed": 1,
+        "failed": 0,
+        "warned": 1,
+        "skipped": 0,
+        "score": 50.0
+      }
+    ]
+  },
+  "findings": [
+    {
+      "check_id": "price.match",
+      "category": "price",
+      "severity": "info",
+      "status": "pass",
+      "subject": "maple-syrup-250ml / MSS-SYRUP-250",
+      "expected": "18.00 USD",
+      "observed": "18.00 USD",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "price.match",
+      "category": "price",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie / MSS-BEANIE-NAVY-M",
+      "expected": "32.00 USD",
+      "observed": "32.00 USD",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "price.match",
+      "category": "price",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie / MSS-BEANIE-NAVY-L",
+      "expected": "32.00 USD",
+      "observed": "32.00 USD",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "price.match",
+      "category": "price",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie / MSS-BEANIE-RUST-M",
+      "expected": "32.00 USD",
+      "observed": "32.00 USD",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "price.mismatch",
+      "category": "price",
+      "severity": "high",
+      "status": "fail",
+      "subject": "ceramic-mug / MSS-MUG-CREAM",
+      "expected": "16.00 USD",
+      "observed": "14.00 USD",
+      "likely_cause": "Catalog MCP or the Storefront API is serving a stale or market-specific price that differs from the merchant export.",
+      "fix": "Compare the variant price in Admin with the Catalog MCP `get_product` response. Republish the product if the channel price is stale.",
+      "evidence": {
+        "expected_minor": 1600,
+        "observed_minor": 1400,
+        "source": "ucp_mcp"
+      }
+    },
+    {
+      "check_id": "price.match",
+      "category": "price",
+      "severity": "info",
+      "status": "pass",
+      "subject": "trail-socks / MSS-SOCKS-M",
+      "expected": "14.00 USD",
+      "observed": "14.00 USD",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "price.match",
+      "category": "price",
+      "severity": "info",
+      "status": "pass",
+      "subject": "linen-tote / MSS-TOTE-NAT",
+      "expected": "28.00 USD",
+      "observed": "28.00 USD",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "price.variant_missing",
+      "category": "price",
+      "severity": "high",
+      "status": "fail",
+      "subject": "linen-tote / MSS-TOTE-INK",
+      "expected": "28.00 USD",
+      "observed": "No matching agent variant with a price.",
+      "likely_cause": "The agent surface omitted this variant, or SKU and options did not line up with the export.",
+      "fix": "Check that the variant is published and that its SKU and option values match the product CSV.",
+      "evidence": {}
+    },
+    {
+      "check_id": "price.match",
+      "category": "price",
+      "severity": "info",
+      "status": "pass",
+      "subject": "honey-jar / MSS-HONEY-500",
+      "expected": "12.00 USD",
+      "observed": "12.00 USD",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "price.match",
+      "category": "price",
+      "severity": "info",
+      "status": "pass",
+      "subject": "sold-out-candle / MSS-CANDLE-CEDAR",
+      "expected": "22.00 USD",
+      "observed": "22.00 USD",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "availability.match",
+      "category": "availability",
+      "severity": "info",
+      "status": "pass",
+      "subject": "maple-syrup-250ml / MSS-SYRUP-250",
+      "expected": "available",
+      "observed": "available",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "availability.match",
+      "category": "availability",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie / MSS-BEANIE-NAVY-M",
+      "expected": "available",
+      "observed": "available",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "availability.match",
+      "category": "availability",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie / MSS-BEANIE-NAVY-L",
+      "expected": "unavailable",
+      "observed": "unavailable",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "availability.match",
+      "category": "availability",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie / MSS-BEANIE-RUST-M",
+      "expected": "available",
+      "observed": "available",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "availability.match",
+      "category": "availability",
+      "severity": "info",
+      "status": "pass",
+      "subject": "ceramic-mug / MSS-MUG-CREAM",
+      "expected": "available",
+      "observed": "available",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "availability.mismatch",
+      "category": "availability",
+      "severity": "high",
+      "status": "fail",
+      "subject": "trail-socks / MSS-SOCKS-M",
+      "expected": "unavailable",
+      "observed": "available",
+      "likely_cause": "Inventory on the agent surface disagrees with the merchant export. Common causes: a stale catalog cache, a multi-location quantity the CSV did not include, or a continue-selling policy the agent ignored.",
+      "fix": "Check Admin inventory for this SKU, including other locations. If the CSV is single-location only, re-export inventory and re-run. If Admin and the CSV agree, the agent surface is stale or wrong.",
+      "evidence": {
+        "inventory_qty": 0,
+        "inventory_policy": "false",
+        "source": "ucp_mcp"
+      }
+    },
+    {
+      "check_id": "availability.match",
+      "category": "availability",
+      "severity": "info",
+      "status": "pass",
+      "subject": "linen-tote / MSS-TOTE-NAT",
+      "expected": "available",
+      "observed": "available",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "availability.unknown",
+      "category": "availability",
+      "severity": "medium",
+      "status": "fail",
+      "subject": "linen-tote / MSS-TOTE-INK",
+      "expected": "available",
+      "observed": "Agent surface did not report availability for this variant.",
+      "likely_cause": "The matching variant was missing, or the payload omitted `availability.available`.",
+      "fix": "Inspect the Catalog MCP variant payload and the Storefront API `availableForSale` field.",
+      "evidence": {}
+    },
+    {
+      "check_id": "availability.match",
+      "category": "availability",
+      "severity": "info",
+      "status": "pass",
+      "subject": "honey-jar / MSS-HONEY-500",
+      "expected": "available",
+      "observed": "available",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "availability.match",
+      "category": "availability",
+      "severity": "info",
+      "status": "pass",
+      "subject": "sold-out-candle / MSS-CANDLE-CEDAR",
+      "expected": "unavailable",
+      "observed": "unavailable",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.match",
+      "category": "variants",
+      "severity": "info",
+      "status": "pass",
+      "subject": "maple-syrup-250ml / MSS-SYRUP-250",
+      "expected": "Default Title",
+      "observed": "Default Title",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.match",
+      "category": "variants",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie / MSS-BEANIE-NAVY-M",
+      "expected": "Color=Navy, Size=M",
+      "observed": "Color=Navy, Size=M",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.match",
+      "category": "variants",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie / MSS-BEANIE-NAVY-L",
+      "expected": "Color=Navy, Size=L",
+      "observed": "Color=Navy, Size=L",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.match",
+      "category": "variants",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie / MSS-BEANIE-RUST-M",
+      "expected": "Color=Rust, Size=M",
+      "observed": "Color=Rust, Size=M",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.match",
+      "category": "variants",
+      "severity": "info",
+      "status": "pass",
+      "subject": "ceramic-mug / MSS-MUG-CREAM",
+      "expected": "Default Title",
+      "observed": "Default Title",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.match",
+      "category": "variants",
+      "severity": "info",
+      "status": "pass",
+      "subject": "trail-socks / MSS-SOCKS-M",
+      "expected": "Size=M",
+      "observed": "Size=M",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.match",
+      "category": "variants",
+      "severity": "info",
+      "status": "pass",
+      "subject": "linen-tote / MSS-TOTE-NAT",
+      "expected": "Color=Natural",
+      "observed": "Color=Natural",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.missing",
+      "category": "variants",
+      "severity": "high",
+      "status": "fail",
+      "subject": "linen-tote / MSS-TOTE-INK",
+      "expected": "Color=Ink",
+      "observed": "Variant not present on the agent surface.",
+      "likely_cause": "The variant is unpublished, filtered as unavailable, or identified by a different SKU.",
+      "fix": "Confirm the variant is active. If Catalog MCP hides unavailable items by default, re-query with the storefront extension filter `available: false` if your profile negotiates it.",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.match",
+      "category": "variants",
+      "severity": "info",
+      "status": "pass",
+      "subject": "honey-jar / MSS-HONEY-500",
+      "expected": "Default Title",
+      "observed": "Default Title",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "variants.match",
+      "category": "variants",
+      "severity": "info",
+      "status": "pass",
+      "subject": "sold-out-candle / MSS-CANDLE-CEDAR",
+      "expected": "Default Title",
+      "observed": "Default Title",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.title_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "maple-syrup-250ml",
+      "expected": "Maple Syrup 250ml",
+      "observed": "Maple Syrup 250ml",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.description_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "maple-syrup-250ml",
+      "expected": "description tokens present",
+      "observed": "description tokens present",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.title_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie",
+      "expected": "Wool Beanie",
+      "observed": "Wool Beanie",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.description_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "wool-beanie",
+      "expected": "description tokens present",
+      "observed": "description tokens present",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.title_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "ceramic-mug",
+      "expected": "Ceramic Mug",
+      "observed": "Ceramic Mug",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.description_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "ceramic-mug",
+      "expected": "description tokens present",
+      "observed": "description tokens present",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.title_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "trail-socks",
+      "expected": "Trail Socks",
+      "observed": "Trail Socks",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.description_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "trail-socks",
+      "expected": "description tokens present",
+      "observed": "description tokens present",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.title_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "linen-tote",
+      "expected": "Linen Tote",
+      "observed": "Linen Tote",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.description_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "linen-tote",
+      "expected": "description tokens present",
+      "observed": "description tokens present",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.title_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "honey-jar",
+      "expected": "Wildflower Honey Jar",
+      "observed": "Wildflower Honey Jar",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.description_drift",
+      "category": "facts",
+      "severity": "medium",
+      "status": "fail",
+      "subject": "honey-jar",
+      "expected": "Raw wildflower honey. Not organic.",
+      "observed": "Imported clover honey blend from overseas farms.",
+      "likely_cause": "The agent surface description is missing facts that the merchant export still contains.",
+      "fix": "Compare the Online Store description with the Catalog MCP product description. Republish if the channel copy is stale.",
+      "evidence": {
+        "missing_tokens": [
+          "wildflower",
+          "honey.",
+          "organic."
+        ]
+      }
+    },
+    {
+      "check_id": "facts.title_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "sold-out-candle",
+      "expected": "Cedar Candle",
+      "observed": "Cedar Candle",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "facts.description_match",
+      "category": "facts",
+      "severity": "info",
+      "status": "pass",
+      "subject": "sold-out-candle",
+      "expected": "description tokens present",
+      "observed": "description tokens present",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "policies.refund_days_mismatch",
+      "category": "policies",
+      "severity": "high",
+      "status": "fail",
+      "subject": "refund window",
+      "expected": "30 days",
+      "observed": "You can return eligible items within 14 days of delivery.",
+      "likely_cause": "Ask MCP quoted a different return window than the merchant refund policy. The knowledge base may be stale or unpublished.",
+      "fix": "Update the refund policy and the Agentic knowledge base so both state the same return window, then re-run.",
+      "evidence": {
+        "observed_days": [
+          14
+        ],
+        "source": "ucp_mcp"
+      }
+    },
+    {
+      "check_id": "policies.shipping_country_mismatch",
+      "category": "policies",
+      "severity": "high",
+      "status": "fail",
+      "subject": "shipping countries",
+      "expected": "US, CA",
+      "observed": "We ship within the United States in 7-10 business days. Shipping is 12 USD.",
+      "likely_cause": "Ask MCP omitted a country the merchant ships to, or failed to say that shipping is domestic only.",
+      "fix": "Align the shipping policy and knowledge base with the countries you actually serve.",
+      "evidence": {
+        "observed_countries": [
+          "US"
+        ],
+        "missing": [
+          "CA"
+        ]
+      }
+    },
+    {
+      "check_id": "policies.shipping_window_mismatch",
+      "category": "policies",
+      "severity": "medium",
+      "status": "fail",
+      "subject": "shipping window",
+      "expected": "3-5 days",
+      "observed": "We ship within the United States in 7-10 business days. Shipping is 12 USD.",
+      "likely_cause": "Ask MCP quoted a different delivery window than the shipping policy.",
+      "fix": "Update the shipping policy and knowledge base to the same delivery window.",
+      "evidence": {}
+    },
+    {
+      "check_id": "policies.shipping_fee_mismatch",
+      "category": "policies",
+      "severity": "medium",
+      "status": "fail",
+      "subject": "shipping fee",
+      "expected": "8.00 USD",
+      "observed": "We ship within the United States in 7-10 business days. Shipping is 12 USD.",
+      "likely_cause": "Ask MCP quoted a different shipping fee than the merchant policy.",
+      "fix": "Publish the current flat shipping fee in the policy and knowledge base.",
+      "evidence": {
+        "observed_amounts": [
+          "12"
+        ]
+      }
+    },
+    {
+      "check_id": "dawn.hidden_sold_out",
+      "category": "theme_html",
+      "severity": "high",
+      "status": "fail",
+      "subject": "maple-syrup-250ml",
+      "expected": "In-stock product HTML should not advertise Sold out.",
+      "observed": "Hidden Dawn badge text: 'Sold out'; price wrapper sold-out class: False",
+      "likely_cause": "Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.",
+      "fix": "In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.",
+      "evidence": {
+        "url": "http://127.0.0.1:8765/products/maple-syrup-250ml",
+        "badges": [
+          "Sold out"
+        ],
+        "wrappers": [
+          "price price--large price--show-badge"
+        ]
+      }
+    },
+    {
+      "check_id": "dawn.hidden_sold_out",
+      "category": "theme_html",
+      "severity": "high",
+      "status": "fail",
+      "subject": "wool-beanie",
+      "expected": "In-stock product HTML should not advertise Sold out.",
+      "observed": "Hidden Dawn badge text: 'Sold out'; price wrapper sold-out class: False",
+      "likely_cause": "Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.",
+      "fix": "In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.",
+      "evidence": {
+        "url": "http://127.0.0.1:8765/products/wool-beanie",
+        "badges": [
+          "Sold out"
+        ],
+        "wrappers": [
+          "price price--large price--show-badge"
+        ]
+      }
+    },
+    {
+      "check_id": "dawn.hidden_sold_out",
+      "category": "theme_html",
+      "severity": "high",
+      "status": "fail",
+      "subject": "ceramic-mug",
+      "expected": "In-stock product HTML should not advertise Sold out.",
+      "observed": "Hidden Dawn badge text: 'Sold out'; price wrapper sold-out class: False",
+      "likely_cause": "Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.",
+      "fix": "In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.",
+      "evidence": {
+        "url": "http://127.0.0.1:8765/products/ceramic-mug",
+        "badges": [
+          "Sold out"
+        ],
+        "wrappers": [
+          "price price--large price--show-badge"
+        ]
+      }
+    },
+    {
+      "check_id": "dawn.sold_out_correct",
+      "category": "theme_html",
+      "severity": "info",
+      "status": "pass",
+      "subject": "trail-socks",
+      "expected": "Sold-out product may say Sold out.",
+      "observed": "Sold-out markup is present and the export says the product is unavailable.",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "dawn.hidden_sold_out",
+      "category": "theme_html",
+      "severity": "high",
+      "status": "fail",
+      "subject": "linen-tote",
+      "expected": "In-stock product HTML should not advertise Sold out.",
+      "observed": "Hidden Dawn badge text: 'Sold out'; price wrapper sold-out class: False",
+      "likely_cause": "Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.",
+      "fix": "In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.",
+      "evidence": {
+        "url": "http://127.0.0.1:8765/products/linen-tote",
+        "badges": [
+          "Sold out"
+        ],
+        "wrappers": [
+          "price price--large price--show-badge"
+        ]
+      }
+    },
+    {
+      "check_id": "dawn.hidden_sold_out",
+      "category": "theme_html",
+      "severity": "high",
+      "status": "fail",
+      "subject": "honey-jar",
+      "expected": "In-stock product HTML should not advertise Sold out.",
+      "observed": "Hidden Dawn badge text: 'Sold out'; price wrapper sold-out class: False",
+      "likely_cause": "Dawn and Dawn-based themes print the Sold out badge in HTML on every product page and hide it with CSS unless the product is unavailable.",
+      "fix": "In snippets/price.liquid, render the sold-out badge only when the product or selected variant is actually unavailable. Re-test variant switching after the change.",
+      "evidence": {
+        "url": "http://127.0.0.1:8765/products/honey-jar",
+        "badges": [
+          "Sold out"
+        ],
+        "wrappers": [
+          "price price--large price--show-badge"
+        ]
+      }
+    },
+    {
+      "check_id": "dawn.sold_out_correct",
+      "category": "theme_html",
+      "severity": "info",
+      "status": "pass",
+      "subject": "sold-out-candle",
+      "expected": "Sold-out product may say Sold out.",
+      "observed": "Sold-out markup is present and the export says the product is unavailable.",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    },
+    {
+      "check_id": "protocol.mcp_storefront_price_drift",
+      "category": "protocol",
+      "severity": "medium",
+      "status": "warn",
+      "subject": "ceramic-mug / MSS-MUG-CREAM",
+      "expected": "16.00 USD",
+      "observed": "14.00 USD",
+      "likely_cause": "Catalog MCP and the Storefront API returned different prices for the same SKU.",
+      "fix": "Treat the merchant export as ground truth and inspect both official surfaces for stale channel data.",
+      "evidence": {}
+    },
+    {
+      "check_id": "protocol.legacy_mcp_removed",
+      "category": "protocol",
+      "severity": "info",
+      "status": "pass",
+      "subject": "/api/mcp",
+      "expected": "Retired endpoint does not list catalog tools",
+      "observed": "HTTP 404; no catalog tools listed",
+      "likely_cause": "",
+      "fix": "",
+      "evidence": {}
+    }
+  ]
+}

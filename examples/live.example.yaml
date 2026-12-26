@@ -1,0 +1,45 @@
+# Copy this file and point it at a Shopify store you own or that consented.
+# Live requests stay blocked until consent is set here or passed on the CLI.
+mode: live
+use_mock_server: false
+
+store:
+  name: Your Dev Store
+  domain: your-store.myshopify.com
+  base_url: https://your-store.myshopify.com
+  currency: USD
+
+consent:
+  i_own_or_have_consent: false
+
+ground_truth:
+  products_csv: ./products_export.csv
+  policies: ./policies.yaml
+
+surfaces:
+  ucp_mcp: true
+  storefront_api: true
+  storefront_api_version: "2026-10"
+  storefront_token_env: SHOPIFY_STOREFRONT_TOKEN
+  catalog_profile: https://shopify.dev/ucp/agent-profiles/2026-08-25/valid-with-capabilities.json
+  ask_profile: https://shopify.dev/ucp/agent-profiles/examples/draft/ask.json
+  probe_legacy_mcp: true
+  fetch_product_pages: true
+  request_pause_seconds: 0.3
+
+checks:
+  price: true
+  availability: true
+  variants: true
+  policies: true
+  facts: true
+  dawn_sold_out: true
+
+judge:
+  enabled: false
+  base_url: https://api.openai.com/v1
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY
+
+output:
+  dir: ./reports/your-store

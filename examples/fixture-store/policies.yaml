@@ -1,0 +1,14 @@
+refund_text: >
+  You can return unused items within 30 days of delivery. Items must be in
+  original packaging. Refunds are issued to the original payment method.
+refund_days: 30
+shipping_text: >
+  We ship to the United States and Canada. Standard shipping takes 3-5
+  business days. Flat shipping fee is 8.00 USD.
+shipping_countries:
+  - US
+  - CA
+shipping_min_days: 3
+shipping_max_days: 5
+shipping_fee: 8.00
+ships_internationally: true
