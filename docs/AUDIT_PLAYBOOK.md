@@ -1,6 +1,6 @@
 # AI Shopper Answer Audit playbook
 
-Fixed price: **$199**. Consenting stores only.
+Fixed price: **$199**. Consenting stores only. Up to **50 products**. Delivery in **5 business days**. The price includes **one re-run within 30 days**.
 
 This is the delivery procedure for the paid audit that sits on top of AgentShop Eval. Do not scan a store that has not agreed in writing.
 
@@ -18,6 +18,7 @@ Collect these before any live request:
 - Whether a Storefront API token will be provided
 - Theme name, if known, especially Dawn or a Dawn derivative
 - Any products the merchant cares about most
+- Product count. This audit covers up to 50 products.
 
 Refuse the job if consent is missing, the store is not theirs, or they ask you to query ChatGPT or another consumer app.
 
@@ -43,8 +44,8 @@ agentshop-eval run --config store.yaml --i-own-or-have-consent
 7. Read `report.html` and `report.md`.
 8. Spot-check every high-severity finding against Admin and the live product page.
 9. Remove any finding that is a CSV export limitation, such as multi-location stock the product CSV cannot show. Note that limitation in the report.
-10. Send the merchant the HTML report and a short fix list.
-11. Offer one re-run within 14 days after they apply fixes. The $199 price includes that re-run.
+10. Send the merchant the HTML report and a short fix list within 5 business days of a complete intake.
+11. Offer one re-run within 30 days after they apply fixes. The $199 price includes that re-run.
 
 Do not complete checkout. Do not create carts unless a later version of this playbook adds a read-only cart check and the merchant agrees.
 
@@ -74,7 +75,7 @@ Category scores
 {paste category table}
 
 Next step
-Apply the fixes, then reply to schedule the included re-run.
+Apply the fixes, then reply within 30 days to schedule the included re-run.
 ```
 
 ## 30-minute walkthrough agenda

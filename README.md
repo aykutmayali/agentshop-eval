@@ -73,7 +73,7 @@ The public sample report is generated from the fixture store, Maple Street Suppl
 
 ## Want a done-for-you audit?
 
-**AI Shopper Answer Audit, $199.** Consenting stores only.
+**AI Shopper Answer Audit, $199.** Consenting stores only. Up to 50 products, delivery in 5 business days, and one re-run within 30 days.
 
 - Project page: [https://aykutmayali.com/agentshop-eval/](https://aykutmayali.com/agentshop-eval/)
 - Buy the audit: [https://aykutmayali.gumroad.com/l/ai-shopper-answer-audit](https://aykutmayali.gumroad.com/l/ai-shopper-answer-audit)

@@ -1,6 +1,6 @@
 # Getting started
 
-This guide is for Aykut. It assumes a local Python install and no Shopify credentials for the first run.
+This guide walks a maintainer through setup, the offline demo, a consented store run, the report, a new check, and the tests. It assumes a local Python install and no Shopify credentials for the first run.
 
 ## 1. Setup
 
