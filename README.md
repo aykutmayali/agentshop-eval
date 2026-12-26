@@ -8,6 +8,12 @@ It compares price, availability, variants, shipping and return policy, and produ
 
 This tool does **not** query the ChatGPT, Gemini, Copilot, or other consumer AI apps. It reads Shopify's documented agent and storefront surfaces, plus files the merchant already owns.
 
+**Consent only.** Live requests stay blocked until you pass `--i-own-or-have-consent` or set `consent.i_own_or_have_consent: true`. Test only stores you own or that explicitly consented. The offline demo does not need that flag.
+
+Project page: [https://aykutmayali.com/agentshop-eval/](https://aykutmayali.com/agentshop-eval/)  
+Done-for-you audit: [https://aykutmayali.gumroad.com/l/ai-shopper-answer-audit](https://aykutmayali.gumroad.com/l/ai-shopper-answer-audit)  
+Contact: [hello@aykutmayali.com](mailto:hello@aykutmayali.com)
+
 ## Quick start
 
 ```bash
@@ -26,6 +32,8 @@ The demo starts a local mock store, runs every check, and writes:
 Open the HTML report in a browser. The fixture store, Maple Street Supply, contains intentional mismatches so you can see how failures are reported.
 
 ## Run against a store you own
+
+Only test a store you own, or a store that explicitly consented.
 
 1. Export products from Shopify Admin as CSV.
 2. Copy `examples/live.example.yaml` and point it at that CSV and your policies.
@@ -67,7 +75,9 @@ The public sample report is generated from the fixture store, Maple Street Suppl
 
 **AI Shopper Answer Audit, $199.** Consenting stores only.
 
-[https://aykutmayali.com/agentshop-eval/](https://aykutmayali.com/agentshop-eval/)
+- Project page: [https://aykutmayali.com/agentshop-eval/](https://aykutmayali.com/agentshop-eval/)
+- Buy the audit: [https://aykutmayali.gumroad.com/l/ai-shopper-answer-audit](https://aykutmayali.gumroad.com/l/ai-shopper-answer-audit)
+- Contact: [hello@aykutmayali.com](mailto:hello@aykutmayali.com)
 
 ## Tests
 
